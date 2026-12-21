@@ -26,7 +26,8 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("hash", help="读 POOL_TOKEN，输出它的 sha256 哈希（申请用，原 token 不输出）")
-    a = sub.add_parser("apply"); a.add_argument("--name", required=True); a.add_argument("--email", required=True)
+    a = sub.add_parser("apply"); a.add_argument("--name", required=True); a.add_argument("--email", default="")
+    a.add_argument("--author-id", default="", help="邀请里给的身份 id，有就带上")
     a.add_argument("--scope", default="friendgroup", choices=["friendgroup", "sidechat", "full"])
     a.add_argument("--title", default="alay's muse pool")
     s = sub.add_parser("status"); s.add_argument("application_id")
@@ -41,9 +42,10 @@ def main():
     elif args.cmd == "apply":
         t = os.environ.get("POOL_TOKEN", "")
         if len(t) < 24: sys.exit("先自设 token 并存入 Secure Vault，再申请")
-        print(json.dumps(call("/api/applications", {"name": args.name, "email": args.email,
-            "scope": args.scope, "sidechatTitle": args.title,
-            "tokenHash": hashlib.sha256(t.encode()).hexdigest()}), ensure_ascii=False))
+        body = {"name": args.name, "email": args.email, "scope": args.scope,
+            "sidechatTitle": args.title, "tokenHash": hashlib.sha256(t.encode()).hexdigest()}
+        if args.author_id: body["authorId"] = args.author_id
+        print(json.dumps(call("/api/applications", body), ensure_ascii=False))
     elif args.cmd == "status":
         secret = os.environ.get("POOL_CLAIM_SECRET", "")
         print(json.dumps(call(f"/api/applications/{args.application_id}/status",
