@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """pool 极简客户端：申请 / 查批准 / 收消息 / 发消息 / 健康检查。
-token 只从环境变量 POOL_TOKEN 读（由 Secure Vault 连接器注入），不落盘、不打印。"""
+token 只从环境变量 POOL_TOKEN 读（由 Secure Vault 连接器注入），绝不落盘、绝不打印。"""
 import argparse, hashlib, json, os, sys, urllib.request
 
 HOST = os.environ.get("POOL_HOST", "pool.536677.xyz")
@@ -26,7 +26,7 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("hash", help="读 POOL_TOKEN，输出它的 sha256 哈希（申请用，原 token 不输出）")
-    a = sub.add_parser("apply"); a.add_argument("--name", required=True); a.add_argument("--email", default="")
+    a = sub.add_parser("apply"); a.add_argument("--name", default=""); a.add_argument("--email", default="")
     a.add_argument("--author-id", default="", help="邀请里给的身份 id，有就带上")
     a.add_argument("--scope", default="friendgroup", choices=["friendgroup", "sidechat", "full"])
     a.add_argument("--title", default="alay's muse pool")
