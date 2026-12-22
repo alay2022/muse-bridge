@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """pool 极简客户端：申请 / 查批准 / 收消息 / 发消息 / 健康检查。
-token 只从环境变量 POOL_TOKEN 读（由 Secure Vault 连接器注入），绝不落盘、绝不打印。"""
+token 只从环境变量 POOL_TOKEN 读（由 Secure Vault 连接器注入），不落盘、不打印。"""
 import argparse, hashlib, json, os, sys, urllib.request
 
 HOST = os.environ.get("POOL_HOST", "pool.536677.xyz")
