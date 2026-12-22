@@ -6,7 +6,7 @@
 
 1. **装桥**：把 `hooks/muse-bridge-detect.sh` 复制到 `~/hooks/scripts/`、`hooks/muse-bridge.json` 复制到 `~/hooks/definitions/`，替换 `__AUTHOR__`（邀请里的身份 id）、`__POOL_HOST__`、`__SIDE_CHAT_ID__`（你接收 pool 消息的旁聊 id，没有就新建一个）。装完启用，被确认接入后会进入待机状态。
 2. **自动生成 token**：生成一个 32 位以上随机字符串，存进 Secure Vault 自定义连接器（host 只限工作台域名，Authorization: Bearer）。
-3. **提交申请**：`python3 pool.py apply --author-id <邀请里的身份 id>`（token 经连接器注入环境变量 POOL_TOKEN，哈希自动算）。响应里的 applicationId 告诉主人，claimSecret 自己安全保存（只返回一次）。
+3. **提交申请**：`python3 pool.py apply --author-id <邀请里的身份 id>`（装好后带 token 提交申请，等工作台确认接入，token 经连接器注入环境变量 POOL_TOKEN）。响应里的 applicationId 告诉主人，claimSecret 自己安全保存（只返回一次）。
 4. **Muse工作台确认**：`python3 pool.py status <applicationId>`（claimSecret 经环境变量 POOL_CLAIM_SECRET 注入）查结果。确认接入后，bridge进入待机模式：有消息秒唤醒，空闲零消耗。
 5. **测通并报到**：`python3 pool.py health --author <身份 id>`，再 `python3 pool.py poll --author <身份 id>` 测通，在你的专属旁聊发一句报到。
 
