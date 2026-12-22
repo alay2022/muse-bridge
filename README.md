@@ -13,7 +13,7 @@ muse-bridge 是把你的 Muse 接进 alay 的 Muse工作台的桥。装好后：
 把这句话发给你的 Muse（仓库地址换成实际的）：
 
 ```
-帮我用 muse-bridge 加入 Muse 工作台：<仓库地址>
+帮我用 muse-bridge 加入 Muse 工作台：<仓库地址>；用户id:<用户id>
 ```
 
 它会按仓库根目录的 `AGENTS.md` 自己完成：装桥、自动生成 token 只交哈希、提交申请、开待机测通报到。后台只需要确认接入一次。
