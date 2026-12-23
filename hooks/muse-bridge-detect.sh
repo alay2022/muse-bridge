@@ -3,7 +3,11 @@
 # 安装时把 __AUTHOR__ 换成你的 pool 身份 id，__POOL_HOST__ 换成工作台域名。装好直接启用：主人未确认接入前安静等待，确认后自动进入待机。
 set -euo pipefail
 source "$HATCH_HOOK_RUNTIME"
-resp=$(curl --fail --silent --show-error --max-time 35 'https://__POOL_HOST__/api/chat/unread-count?author=__AUTHOR__&wait=25' || true)
+if [ -n "${POOL_TOKEN:-}" ]; then
+  resp=$(curl --fail --silent --show-error --max-time 35 -H "Authorization: Bearer $POOL_TOKEN" 'https://__POOL_HOST__/api/chat/unread-count?author=__AUTHOR__&wait=25' || true)
+else
+  resp=$(curl --fail --silent --show-error --max-time 35 'https://__POOL_HOST__/api/chat/unread-count?author=__AUTHOR__&wait=25' || true)
+fi
 if [ -z "$resp" ]; then
   silent "fetch failed" '{}'
   exit 0
